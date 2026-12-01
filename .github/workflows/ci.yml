@@ -20,10 +20,14 @@ jobs:
   build:
     # GitHub provides an Ubuntu virtual machine to run this job
     runs-on: ubuntu-latest
+    env:
+      APP_ENV: testing
 
     # Steps are executed sequentially
     steps:
       # Download the repository code to the runner
+      - name: Display environment
+        run: echo "Running in $APP_ENV environment"
       - name: Checkout repository
         uses: actions/checkout@v4
 
